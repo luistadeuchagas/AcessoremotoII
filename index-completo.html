@@ -1,0 +1,111 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><title>Acesso Remoto BR</title><style>*{box-sizing:border-box}body{margin:0;font-family:Segoe UI,Arial;background:#061006;color:#eaffea}header{display:flex;justify-content:space-between;padding:14px 18px;background:#0a1f0a;border-bottom:2px solid #22c55e}.logo{font-size:24px;font-weight:800;color:#4ade80}nav{display:flex;gap:8px;padding:10px 14px;background:#081408}button{background:#123312;color:#eaffea;border:1px solid #22c55e;border-radius:10px;padding:10px 14px;cursor:pointer}button.active,button.primary{background:#16a34a;color:white;font-weight:700}main{padding:16px}.tab{display:none}.tab.active{display:block}.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}.card{background:#0b1d0b;border:1px solid #1f7a3a;border-radius:16px;padding:18px}.code{font-size:30px;font-weight:800;letter-spacing:2px;color:#4ade80;background:#000;padding:12px;border-radius:12px;margin:8px 0;word-break:break-all}input,select{width:100%;padding:12px;margin:8px 0;border-radius:10px;border:1px solid #22c55e;background:#000;color:#fff}.hint{color:#b7f7c5}.metrics{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}.screenWrap{position:relative;background:#000;border:2px solid #22c55e;border-radius:16px;min-height:520px;display:flex;align-items:center;justify-content:center;overflow:hidden}video{width:100%;height:100%;max-height:72vh;object-fit:contain}#screenEmpty{position:absolute;color:#b7f7c5}.toolbar{display:flex;gap:10px;align-items:center;margin:12px 0;flex-wrap:wrap}.chat{display:flex;gap:8px}.chat input{flex:1}#chatLog,#transferLog{white-space:pre-wrap;background:#000;border-radius:12px;padding:10px;min-height:60px;margin:10px 0}@media(max-width:800px){.grid{grid-template-columns:1fr}}
+
+#tab-screen.active{display:flex;flex-direction:column;height:calc(100vh - 150px)}
+.screenWrap{flex:1;min-height:0;width:100%}
+video{width:100%;height:100%;max-height:none;object-fit:contain}
+.folders{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px}
+.fileList{background:#000;border-radius:12px;padding:12px;min-height:220px;max-height:46vh;overflow:auto;white-space:pre-wrap;text-align:left}
+@media(max-width:800px){.folders{grid-template-columns:1fr}}
+body{background:#000}header,nav{background:#000}.card{background:#020a02;}button{}.logo{}.code{}
+body{background:#101418;color:#eef2f5}header,nav{background:#151b21;border-color:#2b3a46}.card{background:#171f27;border-color:#2b3a46}.logo,.code{color:#7dd3a8}button{background:#1d2a35;border-color:#3a4d5e;color:#eef2f5}button.active,button.primary{background:#2f9e6e;border-color:#2f9e6e}input,select,.code,.fileList,#chatLog,#transferLog{background:#0d1218;border-color:#3a4d5e;color:#eef2f5}.screenWrap{border-color:#3a4d5e}.hint,#screenEmpty{color:#b9c6d2}
+body{background:#101418;color:#eef2f5}header,nav{background:#151b21;border-color:#334155}.card{background:#171f27;border-color:#334155}.logo,.code{color:#7dd3fc}button{background:#1e293b;border-color:#475569;color:#eef2f5}button.active,button.primary{background:#2563eb;border-color:#2563eb;color:#fff}input,select,.code,.fileList,#chatLog,#transferLog{background:#0d1218;border-color:#475569}.screenWrap{border-color:#475569}
+body{background:#eef5fb;color:#1e3448}header,nav{background:#dcebf7;border-color:#b8d2e8}.card{background:#ffffff;border-color:#c7dcee}.logo,.code{color:#2f7fc1}button{background:#e3eff9;border-color:#b8d2e8;color:#1e3448}button.active,button.primary{background:#5aa7dd;border-color:#5aa7dd;color:#fff}input,select,.code,.fileList,#chatLog,#transferLog{background:#f7fbff;border-color:#c7dcee;color:#1e3448}.screenWrap{border-color:#b8d2e8;background:#0d1b29}.hint,#screenEmpty{color:#5b7a94}
+body{background:#eef7f0;color:#1e3a2a}header,nav{background:#dcefe2;border-color:#b8dcc4}.card{background:#ffffff;border-color:#c7e6d2}.logo,.code{color:#2f9e6e}button{background:#e3f3e9;border-color:#b8dcc4;color:#1e3a2a}button.active,button.primary{background:#57b98a;border-color:#57b98a;color:#fff}input,select,.code,.fileList,#chatLog,#transferLog{background:#f7fff9;border-color:#c7e6d2;color:#1e3a2a}.screenWrap{border-color:#b8dcc4;background:#0d2418}.hint,#screenEmpty{color:#5b7a68}
+body{background:#f4fbf6;color:#274435}header,nav{background:#e6f5ec;border-color:#cde9d8}.card{background:#ffffff;border-color:#d8efe1}.logo,.code{color:#4dbb8a}button{background:#edf8f1;border-color:#cde9d8;color:#274435}button.active,button.primary{background:#7fd0a8;border-color:#7fd0a8;color:#fff}input,select,.code,.fileList,#chatLog,#transferLog{background:#fbfffc;border-color:#d8efe1;color:#274435}.screenWrap{border-color:#cde9d8}.hint,#screenEmpty{color:#7a9a88}
+body{background:#fff8f1;color:#4a3421}header,nav{background:#ffedd9;border-color:#f5d3ae}.card{background:#ffffff;border-color:#f7e0c6}.logo,.code{color:#e8913a}button{background:#fff3e6;border-color:#f5d3ae;color:#4a3421}button.active,button.primary{background:#f4a95c;border-color:#f4a95c;color:#fff}input,select,.code,.fileList,#chatLog,#transferLog{background:#fffcf8;border-color:#f7e0c6;color:#4a3421}.screenWrap{border-color:#f5d3ae;background:#2a1a0d}.hint,#screenEmpty{color:#9a7a5b}
+body{background:#faf6ff;color:#3d2b52}header,nav{background:#efe6fb;border-color:#dccbf5}.card{background:#ffffff;border-color:#e6d9f7}.logo,.code{color:#9a6dd7}button{background:#f4eefc;border-color:#dccbf5;color:#3d2b52}button.active,button.primary{background:#b794e6;border-color:#b794e6;color:#fff}input,select,.code,.fileList,#chatLog,#transferLog{background:#fdfbff;border-color:#e6d9f7;color:#3d2b52}.screenWrap{border-color:#dccbf5;background:#1d122e}.hint,#screenEmpty{color:#85719e}
+</style></head>
+<body>
+<header><div class="logo">🖥️ Acesso Remoto BR</div><div id="status">Iniciando…</div></header>
+<nav>
+<button data-tab="info" class="active">Informações de conexão</button>
+<button data-tab="screen">Tela do outro PC</button>
+<button data-tab="files">Enviar e receber arquivos</button>
+</nav>
+<main>
+<section id="tab-info" class="tab active">
+<div class="grid">
+<div class="card"><h2>Este computador</h2><label>Seu código de acesso</label><div class="code" id="myId">gerando…</div>
+<label>Senha temporária</label><div class="code" id="tempPass">------</div><button id="newPass">Renovar senha</button>
+<label><input type="checkbox" id="unattended"> Acesso não supervisionado</label>
+<input id="fixedPass" type="password" placeholder="Senha fixa (opcional)">
+<p class="hint">Compartilhe código e senha somente com quem você autorizar. Toda conexão pede sua confirmação, exceto com senha fixa ativada.</p></div>
+<div class="card"><h2>Conectar ao outro PC</h2>
+<input id="remoteId" placeholder="Código do outro computador">
+<input id="remotePass" placeholder="Senha do outro computador">
+<label>Qualidade</label><select id="quality"><option value="720">720p — fluidez e qualidade</option><option value="480">480p — resposta mais rápida</option><option value="auto" selected>Automática — estabilizador</option></select>
+<div class="card" style="margin:10px 0"><b>Código salvo:</b> <span id="savedCode">nenhum</span> — <b id="savedStatus">Offline</b></div><button id="connectBtn" class="primary">Conectar</button><button id="disconnectBtn">Desconectar</button>
+<div class="metrics"><span>Ping: <b id="ping">—</b></span><span>Taxa: <b id="rate">—</b></span><span>Qualidade: <b id="qNow">—</b></span><span>Estado: <b id="state">aguardando</b></span></div>
+</div></div></section>
+<section id="tab-screen" class="tab">
+<div class="screenWrap"><video id="remoteVideo" autoplay playsinline></video><div id="screenEmpty">Conecte-se a um computador autorizado para ver a tela aqui.</div></div>
+<div class="toolbar"><button id="shareBtn">Compartilhar minha tela</button><button id="stopShareBtn">Parar compartilhamento</button>
+<button id="pttBtn">🎙️ Segurar para falar (PTT)</button><span id="pttState">mudo</span></div>
+<div class="chat"><div id="chatLog"></div><input id="chatInput" placeholder="Mensagem para o outro PC"><button id="chatSend">Enviar</button></div>
+</section>
+<section id="tab-files" class="tab">
+<div class="folders">
+<div class="card"><h2>📁 Pastas deste PC</h2><button id="pickLocal">Abrir pasta deste PC</button><input type="file" id="localDir" webkitdirectory multiple hidden><div id="localList" class="fileList">Nenhuma pasta aberta.</div></div>
+<div class="card"><h2>📁 Pastas do outro PC</h2><button id="askRemote">Pedir pastas do outro PC</button><div id="remoteList" class="fileList">Conecte com autorização para ver as pastas do outro PC.</div></div>
+</div>
+<div class="card"><h2>Transferir</h2><input type="file" id="fileInput" multiple><button id="sendFiles" class="primary">Enviar arquivos selecionados</button><div id="transferLog"></div></div>
+</section>
+</main>
+<script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
+<script>const $=id=>document.getElementById(id);
+let peer,conn,call,localStream,micStream,authorized=false,lastPing=0;
+async function cryptoKey(){let raw=localStorage.getItem('arbk');if(!raw){const k=await crypto.subtle.generateKey({name:'AES-GCM',length:256},true,['encrypt','decrypt']);raw=btoa(String.fromCharCode(...new Uint8Array(await crypto.subtle.exportKey('raw',k))));localStorage.setItem('arbk',raw)}return crypto.subtle.importKey('raw',Uint8Array.from(atob(raw),c=>c.charCodeAt(0)),'AES-GCM',false,['encrypt','decrypt'])}
+async function saveFixedPass(p){if(!p){localStorage.removeItem('arbfixed');return}const iv=crypto.getRandomValues(new Uint8Array(12));const ct=await crypto.subtle.encrypt({name:'AES-GCM',iv},await cryptoKey(),new TextEncoder().encode(p));localStorage.setItem('arbfixed',JSON.stringify({iv:btoa(String.fromCharCode(...iv)),ct:btoa(String.fromCharCode(...new Uint8Array(ct)))}))}
+async function loadFixedPass(){try{const s=JSON.parse(localStorage.getItem('arbfixed'));if(!s)return'';const pt=await crypto.subtle.decrypt({name:'AES-GCM',iv:Uint8Array.from(atob(s.iv),c=>c.charCodeAt(0))},await cryptoKey(),Uint8Array.from(atob(s.ct),c=>c.charCodeAt(0)));return new TextDecoder().decode(pt)}catch(e){return''}}
+const genPass=()=>Math.random().toString(36).slice(2,8).toUpperCase();
+$('tempPass').textContent=genPass();
+$('newPass').onclick=()=>$('tempPass').textContent=genPass();
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{document.querySelectorAll('nav button,.tab').forEach(x=>x.classList.remove('active'));b.classList.add('active');$('tab-'+b.dataset.tab).classList.add('active')});
+function log(el,t){$(el).textContent+=t+'\n'}
+function resetToStart(){authorized=false;if(call)call.close();if(localStream)localStream.getTracks().forEach(t=>t.stop());$('remoteVideo').srcObject=null;$('screenEmpty').style.display='block';$('savedStatus').textContent='Offline';setState('aguardando conexão');document.querySelector('[data-tab=info]').click()}
+function setState(s){$('state').textContent=s;$('status').textContent=s}
+function qualityConstraints(){const q=$('quality').value;const h=q==='480'?480:720;return{video:{width:{ideal:h===720?1280:854},height:{ideal:h},frameRate:{ideal:30,max:30}},audio:true}}
+async function tuneSender(pc){try{const sender=pc.getSenders().find(s=>s.track&&s.track.kind==='video');if(!sender)return;const p=sender.getParameters();p.encodings=p.encodings||[{}];p.encodings[0].maxBitrate=$('quality').value==='480'?900000:2500000;p.encodings[0].maxFramerate=30;p.degradationPreference='maintain-framerate';await sender.setParameters(p)}catch(e){}}
+function setupConn(c){conn=c;c.on('open',()=>{setState('conectado');$('savedStatus').textContent='Online';startPing()});c.on('data',onData);c.on('close',resetToStart)}
+function onData(d){
+ if(d.type==='auth-request'){const okPass=d.pass===$('tempPass').textContent||($('unattended').checked&&window._fixedPass&&d.pass===window._fixedPass);
+  const ok=okPass&&($('unattended').checked||confirm('Autorizar acesso remoto deste computador?'));
+  authorized=ok;conn.send({type:'auth-result',ok});setState(ok?'acesso autorizado':'acesso negado');if(ok)shareScreen();}
+ if(d.type==='auth-result'){authorized=d.ok;setState(d.ok?'autorizado — aguardando tela':'senha recusada');if(d.ok)document.querySelector('[data-tab=screen]').click()}
+ if(d.type==='folder-request'){if(authorized&&window._localFiles)conn.send({type:'folder-list',files:window._localFiles.map(f=>f.webkitRelativePath||f.name)})}
+ if(d.type==='folder-list'){$('remoteList').textContent=d.files.length?d.files.join('\n'):'Outro PC ainda não abriu uma pasta.'}
+ if(d.type==='bye'){resetToStart();if(conn)conn.close()}
+ if(d.type==='chat')log('chatLog','Outro PC: '+d.text);
+ if(d.type==='ping')conn.send({type:'pong',t:d.t});
+ if(d.type==='pong'){$('ping').textContent=Math.round(performance.now()-d.t)+' ms';adaptQuality(performance.now()-d.t)}
+ if(d.type==='file-start'){window._rx={name:d.name,size:d.size,chunks:[],got:0};log('transferLog','Recebendo '+d.name)}
+ if(d.type==='file-chunk'&&window._rx){window._rx.chunks.push(d.data);window._rx.got+=d.data.byteLength||d.data.length||0;log('transferLog','Recebendo… '+Math.round(window._rx.got/window._rx.size*100)+'%')}
+ if(d.type==='file-end'&&window._rx){const blob=new Blob(window._rx.chunks);const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=window._rx.name;a.click();log('transferLog','Arquivo recebido: '+window._rx.name);window._rx=null}
+}
+function adaptQuality(ping){if($('quality').value!=='auto')return;$('qNow').textContent=ping>180?'480p (estabilizador)':'720p';$('rate').textContent=ping>180?'~0,9 Mbps':'~2,5 Mbps'}
+function startPing(){setInterval(()=>{if(conn&&conn.open)conn.send({type:'ping',t:performance.now()})},2000)}
+async function shareScreen(){try{localStream=await navigator.mediaDevices.getDisplayMedia(qualityConstraints());if(conn&&conn.peer){call=peer.call(conn.peer,localStream);tuneSender(call.peerConnection)}setState('compartilhando tela')}catch(e){alert('Não foi possível compartilhar a tela: '+e.message)}}
+peer=new Peer(undefined,{debug:1});
+peer.on('open',id=>{$('myId').textContent=id;setState('pronto para conexão autorizada')});
+peer.on('connection',setupConn);
+peer.on('call',c=>{if(!authorized&&!confirm('Receber tela/áudio deste computador?'))return;c.answer();call=c;c.on('stream',s=>{$('remoteVideo').srcObject=s;$('screenEmpty').style.display='none';document.querySelector('[data-tab=screen]').click()})});
+peer.on('error',e=>setState('erro: '+e.type));
+$('connectBtn').onclick=()=>{const id=$('remoteId').value.trim();if(!id)return alert('Digite o código do outro PC');localStorage.setItem('arbSavedCode',id);$('savedCode').textContent=id;setupConn(peer.connect(id,{reliable:true}));conn.on('open',()=>conn.send({type:'auth-request',pass:$('remotePass').value.trim().toUpperCase()}))};
+$('disconnectBtn').onclick=()=>{if(conn&&conn.open)conn.send({type:'bye'});setTimeout(()=>{if(conn)conn.close();resetToStart()},150)};
+$('shareBtn').onclick=shareScreen;
+$('stopShareBtn').onclick=()=>{if(localStream)localStream.getTracks().forEach(t=>t.stop());setState('compartilhamento parado')};
+$('chatSend').onclick=()=>{const t=$('chatInput').value.trim();if(t&&conn&&conn.open){conn.send({type:'chat',text:t});log('chatLog','Você: '+t);$('chatInput').value=''}};
+$('pttBtn').addEventListener('pointerdown',async()=>{micStream=await navigator.mediaDevices.getUserMedia({audio:true});$('pttState').textContent='falando…';if(conn&&conn.peer)peer.call(conn.peer,micStream)});
+$('pttBtn').addEventListener('pointerup',()=>{if(micStream)micStream.getTracks().forEach(t=>t.stop());$('pttState').textContent='mudo'});
+$('sendFiles').onclick=async()=>{if(!conn||!conn.open||!authorized)return alert('Conecte e aguarde autorização primeiro');for(const f of $('fileInput').files){conn.send({type:'file-start',name:f.name,size:f.size});const buf=await f.arrayBuffer();const chunk=64*1024;for(let i=0;i<buf.byteLength;i+=chunk){conn.send({type:'file-chunk',data:buf.slice(i,i+chunk)});log('transferLog','Enviando '+f.name+' '+Math.round(Math.min(i+chunk,buf.byteLength)/buf.byteLength*100)+'%');await new Promise(r=>setTimeout(r,5))}conn.send({type:'file-end'});log('transferLog','Enviado: '+f.name)}};
+
+$('pickLocal').onclick=()=>$('localDir').click();
+$('localDir').onchange=e=>{window._localFiles=[...e.target.files];$('localList').textContent=window._localFiles.map(f=>f.webkitRelativePath||f.name).join('\n')||'Pasta vazia.';if(conn&&conn.open&&authorized)conn.send({type:'folder-list',files:window._localFiles.map(f=>f.webkitRelativePath||f.name)})};
+$('askRemote').onclick=()=>{if(!conn||!conn.open)return alert('Conecte primeiro');conn.send({type:'folder-request'});$('remoteList').textContent='Pedindo pastas do outro PC…'};
+
+loadFixedPass().then(p=>{window._fixedPass=p;if(p)$('fixedPass').placeholder='Senha fixa salva e criptografada ✓'});
+$('fixedPass').addEventListener('change',async e=>{window._fixedPass=e.target.value;await saveFixedPass(e.target.value);e.target.value='';e.target.placeholder='Senha fixa salva e criptografada ✓';alert('Senha do acesso não supervisionado salva criptografada.')});
+
+const saved=localStorage.getItem('arbSavedCode');if(saved){$('savedCode').textContent=saved;$('remoteId').value=saved;$('savedStatus').textContent='Offline'}
+</script>
+</body></html>

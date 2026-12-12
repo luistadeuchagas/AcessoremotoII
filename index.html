@@ -1,0 +1,40 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><title>Acesso Remoto BR</title><link rel="stylesheet" href="styles.css"></head>
+<body>
+<header><div class="logo">🖥️ Acesso Remoto BR</div><div id="status">Iniciando…</div></header>
+<nav>
+<button data-tab="info" class="active">Informações de conexão</button>
+<button data-tab="screen">Tela do outro PC</button>
+<button data-tab="files">Enviar e receber arquivos</button>
+</nav>
+<main>
+<section id="tab-info" class="tab active">
+<div class="grid">
+<div class="card"><h2>Este computador</h2><label>Seu código de acesso</label><div class="code" id="myId">gerando…</div>
+<label>Senha temporária</label><div class="code" id="tempPass">------</div><button id="newPass">Renovar senha</button>
+<label><input type="checkbox" id="unattended"> Acesso não supervisionado</label>
+<input id="fixedPass" type="password" placeholder="Senha fixa (opcional)">
+<p class="hint">Compartilhe código e senha somente com quem você autorizar. Toda conexão pede sua confirmação, exceto com senha fixa ativada.</p></div>
+<div class="card"><h2>Conectar ao outro PC</h2>
+<input id="remoteId" placeholder="Código do outro computador">
+<input id="remotePass" placeholder="Senha do outro computador">
+<label>Qualidade</label><select id="quality"><option value="720">720p — fluidez e qualidade</option><option value="480">480p — resposta mais rápida</option><option value="auto" selected>Automática — estabilizador</option></select>
+<div class="card" style="margin:10px 0"><b>Código salvo:</b> <span id="savedCode">nenhum</span> — <b id="savedStatus">Offline</b></div><button id="connectBtn" class="primary">Conectar</button><button id="disconnectBtn">Desconectar</button>
+<div class="metrics"><span>Ping: <b id="ping">—</b></span><span>Taxa: <b id="rate">—</b></span><span>Qualidade: <b id="qNow">—</b></span><span>Estado: <b id="state">aguardando</b></span></div>
+</div></div></section>
+<section id="tab-screen" class="tab">
+<div class="screenWrap"><video id="remoteVideo" autoplay playsinline></video><div id="screenEmpty">Conecte-se a um computador autorizado para ver a tela aqui.</div></div>
+<div class="toolbar"><button id="shareBtn">Compartilhar minha tela</button><button id="stopShareBtn">Parar compartilhamento</button>
+<button id="pttBtn">🎙️ Segurar para falar (PTT)</button><span id="pttState">mudo</span></div>
+<div class="chat"><div id="chatLog"></div><input id="chatInput" placeholder="Mensagem para o outro PC"><button id="chatSend">Enviar</button></div>
+</section>
+<section id="tab-files" class="tab">
+<div class="folders">
+<div class="card"><h2>📁 Pastas deste PC</h2><button id="pickLocal">Abrir pasta deste PC</button><input type="file" id="localDir" webkitdirectory multiple hidden><div id="localList" class="fileList">Nenhuma pasta aberta.</div></div>
+<div class="card"><h2>📁 Pastas do outro PC</h2><button id="askRemote">Pedir pastas do outro PC</button><div id="remoteList" class="fileList">Conecte com autorização para ver as pastas do outro PC.</div></div>
+</div>
+<div class="card"><h2>Transferir</h2><input type="file" id="fileInput" multiple><button id="sendFiles" class="primary">Enviar arquivos selecionados</button><div id="transferLog"></div></div>
+</section>
+</main>
+<script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
+<script src="app.js"></script>
+</body></html>
