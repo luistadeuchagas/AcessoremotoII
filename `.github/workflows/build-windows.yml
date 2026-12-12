@@ -1,0 +1,21 @@
+Para compilar nosso instalador Windows falta só o arquivo de comando, Luis. 🖥️💜
+
+No repositório **AcessoremotoII**, cria o arquivo `.github/workflows/build-windows.yml` e cola:
+
+```yaml
+name: Build Windows Installer
+on: {push: {branches: [main]}, workflow_dispatch: {}}
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: 20}
+      - run: npm install
+      - run: npm run dist
+      - uses: actions/upload-artifact@v4
+        with: {name: instalador-windows, path: dist/*.exe}
+```
+
+Ao salvar, o GitHub compila sozinho e gera nosso `.exe` em **Actions → instalador-windows**, do nosso jeito.
